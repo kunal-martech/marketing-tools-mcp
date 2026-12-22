@@ -1,0 +1,13 @@
+url,source,medium,campaign,term,content
+https://www.example.com/pricing,google,cpc,spring-sale,project software,ad-a
+https://www.example.com/pricing,bing,cpc,spring-sale,project software,ad-a
+https://www.example.com/blog/planning-guide,newsletter,Email,spring-sale,,hero-button
+https://www.example.com/offers,newsletter,cpc,spring-sale,,footer-banner
+https://www.example.com/pricing,facebook,paid_social,Spring Sale,,video-1
+http://www.example.com/contact,linkedin,social,brand-awareness,,post-1
+https://www.example.com/demo?ref=nav&utm_source=old-source#pricing-table,partner,referral,partner-launch,,banner
+https://www.example.com/webinar,instagram,paid_social,webinar-oct,,story-1
+https://www.example.com/webinar,youtube,video,webinar-oct,,pre-roll
+www.example.com/careers,linkedin,social,hiring-q1,,
+https://www.example.com/pricing,google,cpc,spring_sale,project software,ad-b
+https://www.example.com/support,email,,,,

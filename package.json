@@ -1,0 +1,39 @@
+{
+  "name": "marketing-tools-mcp",
+  "version": "0.1.0",
+  "description": "MCP server (stdio) exposing GA4 campaign link builder/auditor, title and meta description checker, and Search Console report explainer.",
+  "type": "module",
+  "main": "src/server.js",
+  "bin": {
+    "marketing-tools-mcp": "bin/server.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "vendor",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test",
+    "bench": "node scripts/bench.js",
+    "start": "node bin/server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kunal-martech/marketing-tools-mcp.git"
+  },
+  "homepage": "https://github.com/kunal-martech/marketing-tools-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/kunal-martech/marketing-tools-mcp/issues"
+  },
+  "keywords": ["mcp", "model-context-protocol", "marketing", "utm", "ga4", "meta-tags", "search-console"],
+  "author": "Kunal Yadav",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  }
+}
