@@ -4,7 +4,7 @@ Four marketing checks your AI assistant can run for you: build and audit GA4 cam
 
 **What MCP is.** The Model Context Protocol (MCP) is an open-source standard for connecting AI applications such as Claude to external tools and data ([modelcontextprotocol.io](https://modelcontextprotocol.io)). This package is an MCP server: once connected, your assistant can call these tools instead of guessing the answer.
 
-Status: version 0.1.0. Runs on your own machine over stdio. Not yet published to GitHub or npm.
+Status: version 0.1.0. Runs on your own machine over stdio. Install from GitHub with npx; not on npm.
 
 ## What you can ask
 
@@ -135,7 +135,7 @@ With an environment variable and user-wide scope (options go before the server n
 claude mcp add --scope user --env MARKETING_TOOLS_FILE_ROOT=/Users/you/Documents/marketing-exports --transport stdio marketing-tools -- node /Users/you/marketing-tools-mcp/bin/server.js
 ```
 
-`--scope` accepts `local` (default), `project` or `user`. Put another option such as `--transport stdio` between `--env` and the server name, otherwise the name is read as another `KEY=value`. After the repository is published:
+`--scope` accepts `local` (default), `project` or `user`. Put another option such as `--transport stdio` between `--env` and the server name, otherwise the name is read as another `KEY=value`. The npx form:
 
 ```bash
 claude mcp add --transport stdio marketing-tools -- npx -y github:kunal-martech/marketing-tools-mcp
