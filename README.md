@@ -54,7 +54,7 @@ cd marketing-tools-mcp
 npm install
 ```
 
-The server entry point is `bin/server.js` in that folder. Use its absolute path below, for example `/Users/you/marketing-tools-mcp/bin/server.js`. Until the repository is published, copy the project folder to your machine instead of cloning.
+The server entry point is `bin/server.js` in that folder. Use its absolute path below, for example `/Users/you/marketing-tools-mcp/bin/server.js`.
 
 Check it starts:
 
@@ -64,13 +64,13 @@ node bin/server.js
 
 It prints `[marketing-tools-mcp] ready on stdio` to stderr and then waits for an MCP client on stdin. Press Ctrl+C to stop.
 
-### Option 2: npx from GitHub (needs the repo published)
+### Option 2: npx from GitHub
 
 ```bash
 npx -y github:kunal-martech/marketing-tools-mcp
 ```
 
-This will only work after the repository is published at https://github.com/kunal-martech/marketing-tools-mcp. It is not published yet. What has been tested is `npx -y /path/to/marketing-tools-mcp` against the local folder, which starts the server and answers an `initialize` request.
+Tested on 23 Dec 2026: `npx -y github:kunal-martech/marketing-tools-mcp` installs the server, starts it and answers an `initialize` request.
 
 ### Claude Desktop
 
@@ -108,7 +108,7 @@ With options (see below):
 }
 ```
 
-Once the repository is published, the npx form is:
+The npx form is:
 
 ```json
 {
