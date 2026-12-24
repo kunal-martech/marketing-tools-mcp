@@ -42,6 +42,42 @@ All four tools are read-only. They do not change files, call websites or send an
 
 For each input, give exactly one source. Giving none, or more than one, returns an error that says so.
 
+## Tested in Claude Code (25 Dec 2026)
+
+Run with Claude Code 2.1.355 (headless `-p`, `--model sonnet`, `--output-format json`), on macOS, with only this server's tools allowed. Four prompts, one per tool, using the repo's fixtures. Each answer was compared with the tool's output called directly.
+
+| Prompt | Tool called | Call succeeded | Answer correct | Wall time |
+| --- | --- | --- | --- | --- |
+| Build links for 3 URLs (newsletter / email / dec-sale) | `build_campaign_links` | yes | yes: 3 links, channel Email | 19 s |
+| Audit 5 tagged links from a file | `audit_campaign_links` | yes | yes: 1 ok, 1 warning, 3 errors; every issue matched the tool output | 22 s |
+| Check titles and descriptions in `snippets.csv` | `check_snippets` | yes | yes: 5 of 7 fail, scores matched | 21 s |
+| Explain the two Queries exports | `explain_search_report` | yes | yes: clicks +5.7%, impressions -2.4%, gainers and losers matched | 23 s |
+
+- Each run called the right tool once, with no MCP errors. The four runs were started at the same time, so the times are indicative, not a single-run benchmark; the model's own time was 14 to 18 s per run.
+- Claude Code also tried to read the input file directly in some runs. Those reads were denied because only this server's tools were allowed, and Claude then used the tool.
+- One run reported a "build log not saved" permission message. That is Claude's own housekeeping in this machine's setup, not a server fault.
+- One run per prompt only. Results from a model can differ between runs.
+
+The temporary config that worked, passed with `--mcp-config` (and `--strict-mcp-config`) so no Claude settings were changed:
+
+```json
+{
+  "mcpServers": {
+    "marketing-tools": {
+      "command": "node",
+      "args": ["/path/to/marketing-tools-mcp/bin/server.js"]
+    }
+  }
+}
+```
+
+```bash
+claude -p "Build UTM links for ..." --mcp-config /path/to/config.json --strict-mcp-config \
+  --allowedTools "mcp__marketing-tools__*" --model sonnet --output-format json
+```
+
+Claude Desktop is still untested.
+
 ## Install
 
 Requirements: Node.js 18 or newer. (Tested here only on Node 25.9.0; see Measured facts.)
@@ -54,7 +90,7 @@ cd marketing-tools-mcp
 npm install
 ```
 
-The server entry point is `bin/server.js` in that folder. Use its absolute path below, for example `/Users/you/marketing-tools-mcp/bin/server.js`.
+The server entry point is `bin/server.js` in that folder. Use its absolute path below, for example `/path/to/marketing-tools-mcp/bin/server.js`.
 
 Check it starts:
 
@@ -86,7 +122,7 @@ Add the server under `mcpServers`, using the absolute path to `bin/server.js`:
   "mcpServers": {
     "marketing-tools": {
       "command": "node",
-      "args": ["/Users/you/marketing-tools-mcp/bin/server.js"]
+      "args": ["/path/to/marketing-tools-mcp/bin/server.js"]
     }
   }
 }
@@ -99,9 +135,9 @@ With options (see below):
   "mcpServers": {
     "marketing-tools": {
       "command": "node",
-      "args": ["/Users/you/marketing-tools-mcp/bin/server.js"],
+      "args": ["/path/to/marketing-tools-mcp/bin/server.js"],
       "env": {
-        "MARKETING_TOOLS_FILE_ROOT": "/Users/you/Documents/marketing-exports"
+        "MARKETING_TOOLS_FILE_ROOT": "/path/to/marketing-exports"
       }
     }
   }
@@ -126,13 +162,13 @@ Save the file, fully quit Claude Desktop and start it again. On Windows, use dou
 ### Claude Code
 
 ```bash
-claude mcp add --transport stdio marketing-tools -- node /Users/you/marketing-tools-mcp/bin/server.js
+claude mcp add --transport stdio marketing-tools -- node /path/to/marketing-tools-mcp/bin/server.js
 ```
 
 With an environment variable and user-wide scope (options go before the server name; `--` separates Claude's options from the server command):
 
 ```bash
-claude mcp add --scope user --env MARKETING_TOOLS_FILE_ROOT=/Users/you/Documents/marketing-exports --transport stdio marketing-tools -- node /Users/you/marketing-tools-mcp/bin/server.js
+claude mcp add --scope user --env MARKETING_TOOLS_FILE_ROOT=/path/to/marketing-exports --transport stdio marketing-tools -- node /path/to/marketing-tools-mcp/bin/server.js
 ```
 
 `--scope` accepts `local` (default), `project` or `user`. Put another option such as `--transport stdio` between `--env` and the server name, otherwise the name is read as another `KEY=value`. The npx form:

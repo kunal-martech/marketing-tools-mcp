@@ -73,9 +73,9 @@ test('snippets: keyword coverage and duplicates on rows input', async () => {
 });
 
 test('snippets: column overrides and header-less csv', async () => {
-  const csv = 'Page,Old Title,SEO Title,Blurb\n/x,Old,"A decent page title about widgets",Some blurb\n';
+  const csv = 'Page,Old Title,Meta Title,Blurb\n/x,Old,"A decent page title about widgets",Some blurb\n';
   const auto = await snip.handler({ csv });
-  assert.equal(auto.structuredContent.columns.title, 'SEO Title'); // "SEO" column preferred over "Old"
+  assert.equal(auto.structuredContent.columns.title, 'Meta Title'); // "Meta" column preferred over "Old"
   const forced = await snip.handler({ csv, title_col: 'Old Title', desc_col: 'Blurb' });
   assert.equal(forced.structuredContent.columns.title, 'Old Title');
   assert.equal(forced.structuredContent.columns.description, 'Blurb');
