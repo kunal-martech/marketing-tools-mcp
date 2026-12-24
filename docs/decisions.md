@@ -1,6 +1,6 @@
 # Decision log: marketing-tools-mcp
 
-Six product decisions behind this server. Each one lists the problem, the options, the choice and the cost. Metrics are proposed. None has been measured, because no one outside the author has used the server yet.
+Seven product decisions behind this server. Each one lists the problem, the options, the choice and the cost. Metrics are proposed. None has been measured, because no one outside the author has used the server yet.
 
 ## 1. Run locally over stdio, not as a hosted server
 
