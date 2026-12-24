@@ -1,6 +1,6 @@
 # Product notes: marketing-tools-mcp
 
-Author: Kunal Yadav. Status: v0.1.0, local only, not yet published. Everything below about outcomes is a plan, not a result: no one outside the author has used this yet.
+Author: Kunal Yadav. Status: v0.1.0, public on GitHub, installable with npx from GitHub (not on npm). Everything below about outcomes is a plan, not a result: no one outside the author has used this yet.
 
 ## Problem and users
 
