@@ -228,6 +228,8 @@ docs/                product notes
 - All tools carry read-only, non-destructive, idempotent annotations, and return both text and structured content with an output schema.
 - SDK: `@modelcontextprotocol/sdk` v1.x (^1.32.3), which declares Node >=18. The v2 package `@modelcontextprotocol/server` declares Node >=20 (checked with `npm view @modelcontextprotocol/server engines`), so using it would raise the minimum Node version.
 
+Why the server is built this way: see [docs/decisions.md](docs/decisions.md).
+
 ## Licence
 
 MIT. Copyright (c) 2026 Kunal Yadav. See `LICENSE`.
